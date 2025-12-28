@@ -1,54 +1,55 @@
 # Cursor Talk to Figma MCP
 
-This project implements a Model Context Protocol (MCP) integration between Cursor AI and Figma, allowing Cursor to communicate with Figma for reading designs and modifying them programmatically.
+本项目实现了 Cursor AI 和 Figma 之间的模型上下文协议（MCP）集成，允许 Cursor 与 Figma 通信，以编程方式读取设计并修改它们。
 
 https://github.com/user-attachments/assets/129a14d2-ed73-470f-9a4c-2240b2a4885c
 
-## Project Structure
+## 项目结构
 
-- `src/talk_to_figma_mcp/` - TypeScript MCP server for Figma integration
-- `src/cursor_mcp_plugin/` - Figma plugin for communicating with Cursor
-- `src/socket.ts` - WebSocket server that facilitates communication between the MCP server and Figma plugin
+- `src/talk_to_figma_mcp/` - 用于 Figma 集成的 TypeScript MCP 服务器
+- `src/cursor_mcp_plugin/` - 用于与 Cursor 通信的 Figma 插件
+- `src/socket.ts` - 促进 MCP 服务器和 Figma 插件之间通信的 WebSocket 服务器
 
-## Get Started
+## 快速开始
 
-1. Install Bun if you haven't already:
+1. 如果还没有安装 Bun，请先安装：
 
 ```bash
 curl -fsSL https://bun.sh/install | bash
 ```
 
-2. Run setup, this will also install MCP in your Cursor's active project
+2. 运行设置，这也会在您的 Cursor 活动项目中安装 MCP
 
 ```bash
 bun setup
 ```
 
-3. Start the Websocket server
+3. 启动 WebSocket 服务器
 
 ```bash
 bun socket
 ```
 
-4. **NEW** Install Figma plugin from [Figma community page](https://www.figma.com/community/plugin/1485687494525374295/cursor-talk-to-figma-mcp-plugin) or [install locally](#figma-plugin)
+4. **新增** 从 [Figma 社区页面](https://www.figma.com/community/plugin/1485687494525374295/cursor-talk-to-figma-mcp-plugin) 安装 Figma 插件，或[本地安装](#figma-plugin)
 
-## Quick Video Tutorial
+## 快速视频教程
 
-[Video Link](https://www.linkedin.com/posts/sonnylazuardi_just-wanted-to-share-my-latest-experiment-activity-7307821553654657024-yrh8)
+[视频链接](https://www.linkedin.com/posts/sonnylazuardi_just-wanted-to-share-my-latest-experiment-activity-7307821553654657024-yrh8)
 
-## Design Automation Example
+## 设计自动化示例
 
-**Bulk text content replacement**
+**批量文本内容替换**
 
-Thanks to [@dusskapark](https://github.com/dusskapark) for contributing the bulk text replacement feature. Here is the [demo video](https://www.youtube.com/watch?v=j05gGT3xfCs).
+感谢 [@dusskapark](https://github.com/dusskapark) 贡献了批量文本替换功能。这里是[演示视频](https://www.youtube.com/watch?v=j05gGT3xfCs)。
 
-**Instance Override Propagation**
-Another contribution from [@dusskapark](https://github.com/dusskapark)
-Propagate component instance overrides from a source instance to multiple target instances with a single command. This feature dramatically reduces repetitive design work when working with component instances that need similar customizations. Check out our [demo video](https://youtu.be/uvuT8LByroI).
+**实例覆盖传播**
 
-## Development Setup
+这是 [@dusskapark](https://github.com/dusskapark) 的另一个贡献
+通过单个命令将组件实例的覆盖从源实例传播到多个目标实例。在处理需要类似自定义的组件实例时，此功能大大减少了重复的设计工作。查看我们的[演示视频](https://youtu.be/uvuT8LByroI)。
 
-To develop, update your mcp config to direct to your local directory.
+## 开发设置
+
+要进行开发，请更新您的 mcp 配置以指向本地目录。
 
 ```json
 {
@@ -61,11 +62,11 @@ To develop, update your mcp config to direct to your local directory.
 }
 ```
 
-## Manual Setup and Installation
+## 手动设置和安装
 
-### MCP Server: Integration with Cursor
+### MCP 服务器：与 Cursor 集成
 
-Add the server to your Cursor MCP configuration in `~/.cursor/mcp.json`:
+在 `~/.cursor/mcp.json` 中将服务器添加到您的 Cursor MCP 配置：
 
 ```json
 {
@@ -78,186 +79,187 @@ Add the server to your Cursor MCP configuration in `~/.cursor/mcp.json`:
 }
 ```
 
-### WebSocket Server
+### WebSocket 服务器
 
-Start the WebSocket server:
+启动 WebSocket 服务器：
 
 ```bash
 bun socket
 ```
 
-### Figma Plugin
+### Figma 插件
 
-1. In Figma, go to Plugins > Development > New Plugin
-2. Choose "Link existing plugin"
-3. Select the `src/cursor_mcp_plugin/manifest.json` file
-4. The plugin should now be available in your Figma development plugins
+1. 在 Figma 中，转到 Plugins > Development > New Plugin
+2. 选择 "Link existing plugin"
+3. 选择 `src/cursor_mcp_plugin/manifest.json` 文件
+4. 插件现在应该可以在您的 Figma 开发插件中使用
 
-## Windows + WSL Guide
+## Windows + WSL 指南
 
-1. Install bun via powershell
+1. 通过 powershell 安装 bun
 
 ```bash
 powershell -c "irm bun.sh/install.ps1|iex"
 ```
 
-2. Uncomment the hostname `0.0.0.0` in `src/socket.ts`
+2. 在 `src/socket.ts` 中取消注释主机名 `0.0.0.0`
 
 ```typescript
 // uncomment this to allow connections in windows wsl
 hostname: "0.0.0.0",
 ```
 
-3. Start the websocket
+3. 启动 websocket
 
 ```bash
 bun socket
 ```
 
-## Usage
+## 使用方法
 
-1. Start the WebSocket server
-2. Install the MCP server in Cursor
-3. Open Figma and run the Cursor MCP Plugin
-4. Connect the plugin to the WebSocket server by joining a channel using `join_channel`
-5. Use Cursor to communicate with Figma using the MCP tools
+1. 启动 WebSocket 服务器
+2. 在 Cursor 中安装 MCP 服务器
+3. 打开 Figma 并运行 Cursor MCP Plugin
+4. 通过使用 `join_channel` 加入频道，将插件连接到 WebSocket 服务器
+5. 使用 Cursor 通过 MCP 工具与 Figma 通信
 
-## MCP Tools
+## MCP 工具
 
-The MCP server provides the following tools for interacting with Figma:
+MCP 服务器提供以下工具用于与 Figma 交互：
 
-### Document & Selection
+### 文档和选择
 
-- `get_document_info` - Get information about the current Figma document
-- `get_selection` - Get information about the current selection
-- `read_my_design` - Get detailed node information about the current selection without parameters
-- `get_node_info` - Get detailed information about a specific node
-- `get_nodes_info` - Get detailed information about multiple nodes by providing an array of node IDs
-- `set_focus` - Set focus on a specific node by selecting it and scrolling viewport to it
-- `set_selections` - Set selection to multiple nodes and scroll viewport to show them
+- `get_document_info` - 获取当前 Figma 文档的信息
+- `get_selection` - 获取当前选择的信息
+- `read_my_design` - 获取当前选择的详细节点信息（无需参数）
+- `get_node_info` - 获取特定节点的详细信息
+- `get_nodes_info` - 通过提供节点 ID 数组获取多个节点的详细信息
+- `set_focus` - 通过选择节点并滚动视口来设置焦点
+- `set_selections` - 设置多个节点的选择并滚动视口以显示它们
 
-### Annotations
+### 注释
 
-- `get_annotations` - Get all annotations in the current document or specific node
-- `set_annotation` - Create or update an annotation with markdown support
-- `set_multiple_annotations` - Batch create/update multiple annotations efficiently
-- `scan_nodes_by_types` - Scan for nodes with specific types (useful for finding annotation targets)
+- `get_annotations` - 获取当前文档或特定节点中的所有注释
+- `set_annotation` - 创建或更新支持 markdown 的注释
+- `set_multiple_annotations` - 高效地批量创建/更新多个注释
+- `scan_nodes_by_types` - 扫描特定类型的节点（用于查找注释目标）
 
-### Prototyping & Connections
+### 原型和连接
 
-- `get_reactions` - Get all prototype reactions from nodes with visual highlight animation
-- `set_default_connector` - Set a copied FigJam connector as the default connector style for creating connections (must be set before creating connections)
-- `create_connections` - Create FigJam connector lines between nodes, based on prototype flows or custom mapping
+- `get_reactions` - 从节点获取所有原型反应，带有视觉高亮动画
+- `set_default_connector` - 将复制的 FigJam 连接器设置为创建连接的默认连接器样式（必须在创建连接之前设置）
+- `create_connections` - 根据原型流程或自定义映射，在节点之间创建 FigJam 连接线
 
-### Creating Elements
+### 创建元素
 
-- `create_rectangle` - Create a new rectangle with position, size, and optional name
-- `create_frame` - Create a new frame with position, size, and optional name
-- `create_text` - Create a new text node with customizable font properties
+- `create_rectangle` - 创建具有位置、大小和可选名称的新矩形
+- `create_frame` - 创建具有位置、大小和可选名称的新框架
+- `create_text` - 创建具有可自定义字体属性的新文本节点
 
-### Modifying text content
+### 修改文本内容
 
-- `scan_text_nodes` - Scan text nodes with intelligent chunking for large designs
-- `set_text_content` - Set the text content of a single text node
-- `set_multiple_text_contents` - Batch update multiple text nodes efficiently
+- `scan_text_nodes` - 使用智能分块扫描大型设计的文本节点
+- `set_text_content` - 设置单个文本节点的文本内容
+- `set_multiple_text_contents` - 高效地批量更新多个文本节点
 
-### Auto Layout & Spacing
+### 自动布局和间距
 
-- `set_layout_mode` - Set the layout mode and wrap behavior of a frame (NONE, HORIZONTAL, VERTICAL)
-- `set_padding` - Set padding values for an auto-layout frame (top, right, bottom, left)
-- `set_axis_align` - Set primary and counter axis alignment for auto-layout frames
-- `set_layout_sizing` - Set horizontal and vertical sizing modes for auto-layout frames (FIXED, HUG, FILL)
-- `set_item_spacing` - Set distance between children in an auto-layout frame
+- `set_layout_mode` - 设置框架的布局模式和换行行为（NONE, HORIZONTAL, VERTICAL）
+- `set_padding` - 为自动布局框架设置内边距值（上、右、下、左）
+- `set_axis_align` - 设置自动布局框架的主轴和对齐轴对齐方式
+- `set_layout_sizing` - 设置自动布局框架的水平和垂直大小模式（FIXED, HUG, FILL）
+- `set_item_spacing` - 设置自动布局框架中子元素之间的距离
 
-### Styling
+### 样式
 
-- `set_fill_color` - Set the fill color of a node (RGBA)
-- `set_stroke_color` - Set the stroke color and weight of a node
-- `set_corner_radius` - Set the corner radius of a node with optional per-corner control
+- `set_fill_color` - 设置节点的填充颜色（RGBA）
+- `set_stroke_color` - 设置节点的描边颜色和粗细
+- `set_corner_radius` - 设置节点的圆角半径，可选择每个角的控制
 
-### Layout & Organization
+### 布局和组织
 
-- `move_node` - Move a node to a new position
-- `resize_node` - Resize a node with new dimensions
-- `delete_node` - Delete a node
-- `delete_multiple_nodes` - Delete multiple nodes at once efficiently
-- `clone_node` - Create a copy of an existing node with optional position offset
+- `move_node` - 将节点移动到新位置
+- `resize_node` - 使用新尺寸调整节点大小
+- `delete_node` - 删除节点
+- `delete_multiple_nodes` - 高效地一次删除多个节点
+- `clone_node` - 创建现有节点的副本，可选择位置偏移
 
-### Components & Styles
+### 组件和样式
 
-- `get_styles` - Get information about local styles
-- `get_local_components` - Get information about local components
-- `create_component_instance` - Create an instance of a component
-- `get_instance_overrides` - Extract override properties from a selected component instance
-- `set_instance_overrides` - Apply extracted overrides to target instances
+- `get_styles` - 获取本地样式的信息
+- `get_local_components` - 获取本地组件的信息
+- `create_component_instance` - 创建组件的实例
+- `get_instance_overrides` - 从选定的组件实例中提取覆盖属性
+- `set_instance_overrides` - 将提取的覆盖应用到目标实例
 
-### Export & Advanced
+### 导出和高级功能
 
-- `export_node_as_image` - Export a node as an image (PNG, JPG, SVG, or PDF) - limited support on image currently returning base64 as text
+- `export_node_as_image` - 将节点导出为图像（PNG、JPG、SVG 或 PDF）- 目前对图像的支持有限，返回 base64 文本
 
-### Connection Management
+### 连接管理
 
-- `join_channel` - Join a specific channel to communicate with Figma
+- `join_channel` - 加入特定频道以与 Figma 通信
 
-### MCP Prompts
+### MCP 提示
 
-The MCP server includes several helper prompts to guide you through complex design tasks:
+MCP 服务器包含几个辅助提示，用于指导您完成复杂的设计任务：
 
-- `design_strategy` - Best practices for working with Figma designs
-- `read_design_strategy` - Best practices for reading Figma designs
-- `text_replacement_strategy` - Systematic approach for replacing text in Figma designs
-- `annotation_conversion_strategy` - Strategy for converting manual annotations to Figma's native annotations
-- `swap_overrides_instances` - Strategy for transferring overrides between component instances in Figma
-- `reaction_to_connector_strategy` - Strategy for converting Figma prototype reactions to connector lines using the output of 'get_reactions', and guiding the use 'create_connections' in sequence
+- `design_strategy` - 使用 Figma 设计的最佳实践
+- `read_design_strategy` - 阅读 Figma 设计的最佳实践
+- `text_replacement_strategy` - 在 Figma 设计中替换文本的系统方法
+- `annotation_conversion_strategy` - 将手动注释转换为 Figma 原生注释的策略
+- `swap_overrides_instances` - 在 Figma 中的组件实例之间传输覆盖的策略
+- `reaction_to_connector_strategy` - 使用 `get_reactions` 的输出将 Figma 原型反应转换为连接线的策略，并指导按顺序使用 `create_connections`
 
-## Development
+## 开发
 
-### Building the Figma Plugin
+### 构建 Figma 插件
 
-1. Navigate to the Figma plugin directory:
+1. 导航到 Figma 插件目录：
 
    ```
    cd src/cursor_mcp_plugin
    ```
 
-2. Edit code.js and ui.html
+2. 编辑 code.js 和 ui.html
 
-## Best Practices
+## 最佳实践
 
-When working with the Figma MCP:
+使用 Figma MCP 时：
 
-1. Always join a channel before sending commands
-2. Get document overview using `get_document_info` first
-3. Check current selection with `get_selection` before modifications
-4. Use appropriate creation tools based on needs:
-   - `create_frame` for containers
-   - `create_rectangle` for basic shapes
-   - `create_text` for text elements
-5. Verify changes using `get_node_info`
-6. Use component instances when possible for consistency
-7. Handle errors appropriately as all commands can throw exceptions
-8. For large designs:
-   - Use chunking parameters in `scan_text_nodes`
-   - Monitor progress through WebSocket updates
-   - Implement appropriate error handling
-9. For text operations:
-   - Use batch operations when possible
-   - Consider structural relationships
-   - Verify changes with targeted exports
-10. For converting legacy annotations:
-    - Scan text nodes to identify numbered markers and descriptions
-    - Use `scan_nodes_by_types` to find UI elements that annotations refer to
-    - Match markers with their target elements using path, name, or proximity
-    - Categorize annotations appropriately with `get_annotations`
-    - Create native annotations with `set_multiple_annotations` in batches
-    - Verify all annotations are properly linked to their targets
-    - Delete legacy annotation nodes after successful conversion
-11. Visualize prototype noodles as FigJam connectors:
+1. 在发送命令之前始终加入频道
+2. 首先使用 `get_document_info` 获取文档概览
+3. 在修改之前使用 `get_selection` 检查当前选择
+4. 根据需要使用适当的创建工具：
+   - `create_frame` 用于容器
+   - `create_rectangle` 用于基本形状
+   - `create_text` 用于文本元素
+5. 使用 `get_node_info` 验证更改
+6. 尽可能使用组件实例以保持一致性
+7. 适当处理错误，因为所有命令都可能抛出异常
+8. 对于大型设计：
+   - 在 `scan_text_nodes` 中使用分块参数
+   - 通过 WebSocket 更新监控进度
+   - 实施适当的错误处理
+9. 对于文本操作：
+   - 尽可能使用批量操作
+   - 考虑结构关系
+   - 通过有针对性的导出验证更改
+10. 对于转换遗留注释：
+    - 扫描文本节点以识别编号标记和描述
+    - 使用 `scan_nodes_by_types` 查找注释引用的 UI 元素
+    - 使用路径、名称或邻近度将标记与其目标元素匹配
+    - 使用 `get_annotations` 适当地分类注释
+    - 使用 `set_multiple_annotations` 批量创建原生注释
+    - 验证所有注释都正确链接到其目标
+    - 成功转换后删除遗留注释节点
+11. 将原型连线可视化为 FigJam 连接器：
 
-- Use `get_reactions` to extract prototype flows,
-- set a default connector with `set_default_connector`,
-- and generate connector lines with `create_connections` for clear visual flow mapping.
+- 使用 `get_reactions` 提取原型流程，
+- 使用 `set_default_connector` 设置默认连接器，
+- 使用 `create_connections` 生成连接线，以实现清晰的视觉流程映射。
 
-## License
+## 许可证
 
 MIT
+
